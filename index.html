@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ICRA 2026 Satellite School | IEEE RAS Tunisia Chapter</title>
+  <meta name="description" content="ICRA 2026 Satellite School static and animated landing page." />
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <canvas id="networkCanvas" aria-hidden="true"></canvas>
+  <div class="noise" aria-hidden="true"></div>
+  <div class="cursor-halo" id="cursorHalo" aria-hidden="true"></div>
+
+  <div class="preloader" id="preloader">
+    <div class="loader-box glass">
+      <div class="loader-ring"></div>
+      <strong data-en="Initializing ICRA System" data-ar="تهيئة نظام ICRA">Initializing ICRA System</strong>
+      <p data-en="Loading robotics network..." data-ar="تحميل شبكة الروبوتات...">Loading robotics network...</p>
+    </div>
+  </div>
+
+  <div class="top-strip">
+    <div class="container">
+      <div class="top-links">
+        <a href="https://www.ieee.org" target="_blank" rel="noreferrer">IEEE.org</a>
+        <a href="https://ieeexplore.ieee.org" target="_blank" rel="noreferrer">IEEE Xplore</a>
+        <a href="https://standards.ieee.org" target="_blank" rel="noreferrer" data-en="Standards" data-ar="المعايير">Standards</a>
+        <a href="https://spectrum.ieee.org" target="_blank" rel="noreferrer">Spectrum</a>
+      </div>
+      <div class="top-links">
+        <a href="https://www.ieee.org/membership/join" target="_blank" rel="noreferrer" data-en="Join IEEE" data-ar="انضم إلى IEEE">Join IEEE</a>
+        <a href="https://www.ieee.org/about/help/donate" target="_blank" rel="noreferrer" data-en="Donate" data-ar="تبرع">Donate</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="brand" aria-label="Home">
+        <span class="brand-mark">R</span>
+        <span>
+          <span data-en="ICRA Satellite School" data-ar="مدرسة ICRA الفضائية">ICRA Satellite School</span>
+          <span class="brand-small" data-en="IEEE RAS Tunisia Chapter" data-ar="فرع IEEE RAS تونس">IEEE RAS Tunisia Chapter</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#program" data-en="Program" data-ar="البرنامج">Program</a>
+        <a href="#speakers" data-en="Speakers" data-ar="المتحدثون">Speakers</a>
+        <a href="#committee" data-en="Committee" data-ar="اللجنة">Committee</a>
+        <a href="#partners" data-en="Partners" data-ar="الشركاء">Partners</a>
+        <a href="#tunisia" data-en="Tunisia" data-ar="تونس">Tunisia</a>
+        <a href="#visa" data-en="Visa" data-ar="التأشيرة">Visa</a>
+        <a href="#grant" class="btn btn-primary" data-en="Travel Grant" data-ar="منحة السفر">Travel Grant</a>
+      </nav>
+
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark/light mode" type="button" title="Toggle Theme">Dark</button>
+      <button class="lang-toggle" id="langToggle" aria-label="Toggle language" type="button" title="تبديل اللغة">EN</button>
+
+      <button class="menu-button" id="menuButton" aria-label="Open menu" type="button">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero section" id="home">
+      <div class="container hero-grid">
+        <div class="hero-content reveal">
+          <div class="hero-kicker"><span></span><span data-en="Tunisia • June 1-3, 2026" data-ar="تونس • 1-3 يونيو 2026">Tunisia • June 1-3, 2026</span></div>
+          <h1><span data-en="IEEE RAS Tunisia Chapter" data-ar="فرع IEEE RAS تونس">IEEE RAS Tunisia Chapter</span><br><span class="grad" data-en="ICRA Satellite School" data-ar="مدرسة ICRA الفضائية">ICRA Satellite School</span></h1>
+          <p class="hero-lead" data-en="Join world-leading roboticists for an intensive program covering advanced topics in robotics, control systems, autonomous systems, AI, and hands-on robotics education." data-ar="انضم إلى نخبة من خبراء الروبوتات العالميين في برنامج مكثف يغطي موضوعات متقدمة في الروبوتات وأنظمة التحكم والأنظمة المستقلة والذكاء الاصطناعي والتعلم التطبيقي.">Join world-leading roboticists for an intensive program covering advanced topics in robotics, control systems, autonomous systems, AI, and hands-on robotics education.</p>
+
+          <div class="hero-actions">
+            <a href="https://forms.gle" target="_blank" rel="noreferrer" class="btn btn-primary" data-en="Apply for Travel Grant" data-ar="قدّم على منحة السفر">Apply for Travel Grant</a>
+            <a href="#program" class="btn btn-ghost" data-en="View Program" data-ar="عرض البرنامج">View Program</a>
+          </div>
+
+          <div class="hero-pills">
+            <span class="hero-pill" data-en="3 Days" data-ar="3 أيام">3 Days</span>
+            <span class="hero-pill" data-en="10+ Expert Speakers" data-ar="أكثر من 10 متحدثين خبراء">10+ Expert Speakers</span>
+            <span class="hero-pill" data-en="8 Key Topics" data-ar="8 محاور رئيسية">8 Key Topics</span>
+            <span class="hero-pill" data-en="Tunis, Tunisia" data-ar="تونس، تونس">Tunis, Tunisia</span>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal">
+          <div class="orbit-card glass">
+            <div class="orbit-inner">
+              <div class="orbit-ring"></div>
+              <div class="orbit-ring"></div>
+              <div class="core"><strong>RAS</strong></div>
+              <div class="node one"><b>AI</b><span data-en="Learning" data-ar="تعلم">Learning</span></div>
+              <div class="node two"><b>DL</b><span data-en="Sessions" data-ar="جلسات">Sessions</span></div>
+              <div class="node three"><b>LAB</b><span data-en="Hands-on" data-ar="تطبيقي">Hands-on</span></div>
+              <div class="node four"><b>NET</b><span data-en="Network" data-ar="تواصل">Network</span></div>
+              <div class="status-terminal">
+                <span data-en="SYSTEM STATUS: ONLINE" data-ar="حالة النظام: متصل">SYSTEM STATUS: ONLINE</span>
+                <span data-en="Program modules connected: robotics, control, AI, autonomy." data-ar="وحدات البرنامج متصلة: الروبوتات، التحكم، الذكاء الاصطناعي، الأنظمة المستقلة.">Program modules connected: robotics, control, AI, autonomy.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats-wrap">
+      <div class="container stats-grid">
+        <div class="stat-card glass reveal"><div class="stat-number" data-target="3" data-suffix="">0</div><div class="stat-label" data-en="intensive training days" data-ar="أيام تدريب مكثفة">intensive training days</div></div>
+        <div class="stat-card glass reveal"><div class="stat-number" data-target="10" data-suffix="+">0</div><div class="stat-label" data-en="expert speakers" data-ar="متحدثين خبراء">expert speakers</div></div>
+        <div class="stat-card glass reveal"><div class="stat-number" data-target="8" data-suffix="">0</div><div class="stat-label" data-en="key topics" data-ar="مواضيع رئيسية">key topics</div></div>
+        <div class="stat-card glass reveal"><div class="stat-number" data-target="500" data-prefix="$" data-suffix="">0</div><div class="stat-label" data-en="international support" data-ar="دعم دولي">international support</div></div>
+      </div>
+    </section>
+
+    <section class="section" id="grant">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="eyebrow" data-en="Travel Grant Opportunity" data-ar="فرصة منحة السفر">Travel Grant Opportunity</span>
+          <h2 class="section-title"><span data-en="Funding Available" data-ar="التمويل متاح">Funding Available</span> <span class="grad" data-en="for Participants" data-ar="للمشاركين">for Participants</span></h2>
+          <p class="section-description" data-en="Apply for financial support to attend ICRA Satellite School 2026. Selection is based on eligibility, motivation, IEEE involvement, and overall profile." data-ar="تقدم بطلب للحصول على الدعم المالي لحضور مدرسة ICRA الفضائية 2026. يتم الاختيار بناءً على الأهلية والدافع ومشاركة IEEE والملف الشامل.">Apply for financial support to attend ICRA Satellite School 2026. Selection is based on eligibility, motivation, IEEE involvement, and overall profile.</p>
+        </div>
+
+        <div class="grant-layout">
+          <div class="grant-main glass reveal">
+            <h3 data-en="Application Deadline" data-ar="موعد تقديم الطلب">Application Deadline</h3>
+            <p data-en="April 26th, 2026 - 23:59 GMT+1. Submit your application before the deadline to be considered for funding." data-ar="26 أبريل 2026 - 23:59 GMT + 1. قدم طلبك قبل الموعد النهائي لتتم دراستك للتمويل.">April 26th, 2026 - 23:59 GMT+1. Submit your application before the deadline to be considered for funding.</p>
+            <div class="deadline-box" id="deadlineBox">
+              <div class="time-cell"><strong id="days">00</strong><span data-en="Days" data-ar="الأيام">Days</span></div>
+              <div class="time-cell"><strong id="hours">00</strong><span data-en="Hours" data-ar="الساعات">Hours</span></div>
+              <div class="time-cell"><strong id="minutes">00</strong><span data-en="Minutes" data-ar="الدقائق">Minutes</span></div>
+              <div class="time-cell"><strong id="seconds">00</strong><span data-en="Seconds" data-ar="الثواني">Seconds</span></div>
+            </div>
+            <br>
+            <a class="btn btn-primary" href="https://forms.gle" target="_blank" rel="noreferrer" data-en="Apply for Travel Grant" data-ar="التقدم بطلب منحة السفر">Apply for Travel Grant</a>
+          </div>
+
+          <div class="grant-cards">
+            <article class="coverage-card glass reveal" data-label="National" data-label-en="National" data-label-ar="محلي">
+              <h3 data-en="Tunisian Participants" data-ar="المشاركون التونسيون">Tunisian Participants</h3>
+              <p data-en="Full registration fee coverage for local attendees." data-ar="تغطية رسوم التسجيل الكاملة للحاضرين المحليين.">Full registration fee coverage for local attendees.</p>
+              <div class="amount" data-en="Up to Full Registration" data-ar="حتى التسجيل الكامل">Up to Full Registration</div>
+              <ul class="check-list">
+                <li data-en="Active IEEE RAS membership required." data-ar="عضوية IEEE RAS نشطة مطلوبة.">Active IEEE RAS membership required.</li>
+                <li data-en="Priority for applicants showing strong passion for robotics and automation." data-ar="الأولوية للمتقدمين الذين يظهرون شغفاً قوياً بالروبوتات والأتمتة.">Priority for applicants showing strong passion for robotics and automation.</li>
+              </ul>
+            </article>
+
+            <article class="coverage-card glass reveal" data-label="International" data-label-en="International" data-label-ar="دولي">
+              <h3 data-en="International Participants" data-ar="المشاركون الدوليون">International Participants</h3>
+              <p data-en="Financial support for global attendees." data-ar="دعم مالي للحاضرين العالميين.">Financial support for global attendees.</p>
+              <div class="amount" data-en="Up to $500 USD" data-ar="حتى 500 دولار أمريكي">Up to $500 USD</div>
+              <ul class="check-list">
+                <li data-en="Active IEEE RAS membership required." data-ar="عضوية IEEE RAS نشطة مطلوبة.">Active IEEE RAS membership required.</li>
+                <li data-en="Support may help with participation-related expenses." data-ar="قد يساعد الدعم في النفقات المتعلقة بالمشاركة.">Support may help with participation-related expenses.</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="eyebrow" data-en="About ICRA Satellite School" data-ar="حول مدرسة ICRA الفضائية">About ICRA Satellite School</span>
+          <h2 class="section-title"><span data-en="World-Class Education" data-ar="تعليم عالمي المستوى">World-Class Education</span> <span class="grad" data-en="in Robotics" data-ar="في الروبوتات">in Robotics</span></h2>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-copy glass reveal">
+            <h3 data-en="The global ICRA spirit, hosted in Tunisia" data-ar="روح ICRA العالمية في تونس">The global ICRA spirit, hosted in Tunisia</h3>
+            <p data-en="The IEEE International Conference on Robotics and Automation is one of the world’s leading robotics and automation conferences, gathering researchers, industry leaders, and academics to share advances in robotics, AI, intelligent systems, and automation." data-ar="يعد المؤتمر الدولي للروبوتات والأتمتة من IEEE من أبرز المؤتمرات العالمية في الروبوتات والأتمتة، إذ يجمع الباحثين وقادة الصناعة والأكاديميين لتبادل أحدث التطورات في الروبوتات والذكاء الاصطناعي والأنظمة الذكية والأتمتة.">The IEEE International Conference on Robotics and Automation is one of the world’s leading robotics and automation conferences, gathering researchers, industry leaders, and academics to share advances in robotics, AI, intelligent systems, and automation.</p>
+            <p data-en="The ICRA Satellite School is an intensive educational program organized by the IEEE RAS Tunisia Chapter in collaboration with IEEE RAS. It brings together leading minds in robotics to share cutting-edge research and practical knowledge." data-ar="مدرسة ICRA الفضائية برنامج تعليمي مكثف ينظمه فرع IEEE RAS تونس بالتعاون مع IEEE RAS، ويجمع نخبة من المختصين في الروبوتات لمشاركة البحث المتقدم والمعرفة التطبيقية.">The ICRA Satellite School is an intensive educational program organized by the IEEE RAS Tunisia Chapter in collaboration with IEEE RAS. It brings together leading minds in robotics to share cutting-edge research and practical knowledge.</p>
+            <p data-en="Whether you are a student, researcher, or industry professional, this program offers a unique opportunity to accelerate your career in robotics and automation." data-ar="سواء كنت طالبا أو باحثا أو مهنيا في القطاع، يوفر لك هذا البرنامج فرصة مميزة لتطوير مسارك في الروبوتات والأتمتة.">Whether you are a student, researcher, or industry professional, this program offers a unique opportunity to accelerate your career in robotics and automation.</p>
+          </div>
+
+          <div class="feature-grid">
+            <article class="feature-card glass reveal"><div class="feature-number">01</div><h3 data-en="Comprehensive Curriculum" data-ar="برنامج شامل">Comprehensive Curriculum</h3><p data-en="Theory, applications, and emerging technologies." data-ar="نظريات وتطبيقات وتقنيات ناشئة.">Theory, applications, and emerging technologies.</p></article>
+            <article class="feature-card glass reveal"><div class="feature-number">02</div><h3 data-en="Expert Faculty" data-ar="خبراء متخصصون">Expert Faculty</h3><p data-en="Leading researchers and industry pioneers." data-ar="باحثون بارزون ورواد من الصناعة.">Leading researchers and industry pioneers.</p></article>
+            <article class="feature-card glass reveal"><div class="feature-number">03</div><h3 data-en="Practical Experience" data-ar="تجربة تطبيقية">Practical Experience</h3><p data-en="Hands-on labs with robotics equipment." data-ar="مخابر عملية باستخدام معدات روبوتية.">Hands-on labs with robotics equipment.</p></article>
+            <article class="feature-card glass reveal"><div class="feature-number">04</div><h3 data-en="Global Community" data-ar="مجتمع عالمي">Global Community</h3><p data-en="Network with professionals worldwide." data-ar="تواصل مع مختصين من مختلف أنحاء العالم.">Network with professionals worldwide.</p></article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="program">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="eyebrow" data-en="Program" data-ar="البرنامج">Program</span>
+          <h2 class="section-title"><span data-en="3-Day Intensive" data-ar="برنامج مكثف لمدة 3 أيام">3-Day Intensive</span> <span class="grad" data-en="Program" data-ar="برنامج">Program</span></h2>
+          <p class="section-description" data-en="June 1-3: ICRA plenary streaming, deep learning sessions, hands-on workshops, and networking opportunities." data-ar="من 1 إلى 3 يونيو: بث الجلسات العامة لـ ICRA، جلسات تعلم عميق، ورش عمل تطبيقية، وفرص للتواصل.">June 1-3: ICRA plenary streaming, deep learning sessions, hands-on workshops, and networking opportunities.</p>
+        </div>
+
+        <div class="program-shell glass reveal">
+          <div class="program-intro">
+            <p data-en="Choose a day to preview the training structure." data-ar="اختر يوما للاطلاع على هيكلة التدريب.">Choose a day to preview the training structure.</p>
+            <div class="tabs">
+              <button class="tab-button active" data-tab="all" type="button" data-en="All Days" data-ar="كل الأيام">All Days</button>
+              <button class="tab-button" data-tab="day1" type="button" data-en="Day 1" data-ar="اليوم الأول">Day 1</button>
+              <button class="tab-button" data-tab="day2" type="button" data-en="Day 2" data-ar="اليوم الثاني">Day 2</button>
+              <button class="tab-button" data-tab="day3" type="button" data-en="Day 3" data-ar="اليوم الثالث">Day 3</button>
+            </div>
+          </div>
+
+          <div class="program-panels">
+            <div class="program-panel active" id="all">
+              <div class="program-grid">
+                <article class="program-card glass"><div class="program-date" data-en="Day 1 • June 1" data-ar="اليوم الأول • 1 يونيو">Day 1 • June 1</div><h3 data-en="Opening & DL Session" data-ar="الافتتاح وجلسة التعلم العميق">Opening & DL Session</h3><ul class="program-list"><li data-en="Opening Ceremony" data-ar="حفل الافتتاح">Opening Ceremony</li><li data-en="ICRA Plenary Streaming" data-ar="بث الجلسة العامة لـ ICRA">ICRA Plenary Streaming</li><li data-en="DL Session" data-ar="جلسة التعلم العميق">DL Session</li><li data-en="Poster Session" data-ar="جلسة الملصقات">Poster Session</li></ul></article>
+                <article class="program-card glass"><div class="program-date" data-en="Day 2 • June 2" data-ar="اليوم الثاني • 2 يونيو">Day 2 • June 2</div><h3 data-en="Hands-on Workshops" data-ar="ورش عمل تطبيقية">Hands-on Workshops</h3><ul class="program-list"><li data-en="Hands-on Workshops" data-ar="ورش عمل تطبيقية">Hands-on Workshops</li><li data-en="ICRA Plenary Streaming" data-ar="بث الجلسة العامة لـ ICRA">ICRA Plenary Streaming</li><li data-en="Practical Labs" data-ar="مخابر عملية">Practical Labs</li><li data-en="Interactive Sessions" data-ar="جلسات تفاعلية">Interactive Sessions</li></ul></article>
+                <article class="program-card glass"><div class="program-date" data-en="Day 3 • June 3" data-ar="اليوم الثالث • 3 يونيو">Day 3 • June 3</div><h3 data-en="Closing & Awards" data-ar="الختام والجوائز">Closing & Awards</h3><ul class="program-list"><li data-en="DL Session" data-ar="جلسة التعلم العميق">DL Session</li><li data-en="ICRA Plenary Streaming" data-ar="بث الجلسة العامة لـ ICRA">ICRA Plenary Streaming</li><li data-en="Award Ceremony" data-ar="حفل الجوائز">Award Ceremony</li><li data-en="Closing Ceremony" data-ar="حفل الختام">Closing Ceremony</li></ul></article>
+              </div>
+            </div>
+
+            <div class="program-panel" id="day1">
+              <article class="program-card glass"><div class="program-date" data-en="June 1" data-ar="1 يونيو">June 1</div><h3 data-en="Opening & Deep Learning Session" data-ar="الافتتاح وجلسة التعلم العميق">Opening & Deep Learning Session</h3><ul class="program-list"><li data-en="Welcome and orientation" data-ar="الترحيب والتوجيه">Welcome and orientation</li><li data-en="ICRA plenary streaming" data-ar="بث الجلسة العامة لـ ICRA">ICRA plenary streaming</li><li data-en="Deep learning for robotic perception" data-ar="التعلم العميق للإدراك الروبوتي">Deep learning for robotic perception</li><li data-en="Poster session and networking" data-ar="جلسة ملصقات وتواصل">Poster session and networking</li></ul></article>
+            </div>
+            <div class="program-panel" id="day2">
+              <article class="program-card glass"><div class="program-date" data-en="June 2" data-ar="2 يونيو">June 2</div><h3 data-en="Hands-on Workshops" data-ar="ورش عمل تطبيقية">Hands-on Workshops</h3><ul class="program-list"><li data-en="Robotics practice sessions" data-ar="جلسات تطبيقية في الروبوتات">Robotics practice sessions</li><li data-en="Interactive labs" data-ar="مخابر تفاعلية">Interactive labs</li><li data-en="Team exercises" data-ar="تمارين جماعية">Team exercises</li><li data-en="Mentor-guided technical work" data-ar="عمل تقني بإشراف الموجهين">Mentor-guided technical work</li></ul></article>
+            </div>
+            <div class="program-panel" id="day3">
+              <article class="program-card glass"><div class="program-date" data-en="June 3" data-ar="3 يونيو">June 3</div><h3 data-en="Closing & Awards" data-ar="الختام والجوائز">Closing & Awards</h3><ul class="program-list"><li data-en="Final technical session" data-ar="الجلسة التقنية الختامية">Final technical session</li><li data-en="Award ceremony" data-ar="حفل الجوائز">Award ceremony</li><li data-en="Certificates and closing remarks" data-ar="الشهادات والكلمات الختامية">Certificates and closing remarks</li><li data-en="Future IEEE RAS opportunities" data-ar="فرص مستقبلية مع IEEE RAS">Future IEEE RAS opportunities</li></ul></article>
+            </div>
+          </div>
+
+          <div class="mini-grid">
+            <div class="mini-card glass"><strong data-en="Expert Instructors" data-ar="مدربون خبراء">Expert Instructors</strong><span data-en="Learn from pioneering researchers and industry leaders." data-ar="تعلم من باحثين رائدين وقادة في الصناعة.">Learn from pioneering researchers and industry leaders.</span></div>
+            <div class="mini-card glass"><strong data-en="Hands-on Labs" data-ar="مخابر تطبيقية">Hands-on Labs</strong><span data-en="Interactive sessions with real robotics platforms." data-ar="جلسات تفاعلية باستخدام منصات روبوتية حقيقية.">Interactive sessions with real robotics platforms.</span></div>
+            <div class="mini-card glass"><strong data-en="Networking" data-ar="التواصل">Networking</strong><span data-en="Connect with professionals from around the world." data-ar="تواصل مع محترفين من مختلف أنحاء العالم.">Connect with professionals from around the world.</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="speakers">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="eyebrow" data-en="World-Class Faculty" data-ar="نخبة عالمية من الأساتذة">World-Class Faculty</span>
+          <h2 class="section-title"><span data-en="Featured" data-ar="أبرز">Featured</span> <span class="grad" data-en="Speakers" data-ar="المتحدثين">Speakers</span></h2>
+          <p class="section-description" data-en="Learn from the world’s leading robotics researchers and industry pioneers." data-ar="تعلم من أبرز باحثي الروبوتات ورواد الصناعة في العالم.">Learn from the world’s leading robotics researchers and industry pioneers.</p>
+        </div>
+
+        <div class="speakers-box glass reveal">
+          <div class="speaker-dot" data-en="LIVE" data-ar="قريبا">LIVE</div>
+          <h3 data-en="Will be announced soon" data-ar="سيتم الإعلان قريبا">Will be announced soon</h3>
+          <p data-en="Speakers will be revealed as we approach the event. Stay tuned for speaker announcements." data-ar="سيتم الكشف عن المتحدثين مع اقتراب موعد الفعالية. تابعوا الإعلانات القادمة.">Speakers will be revealed as we approach the event. Stay tuned for speaker announcements.</p>
+          <button class="btn btn-primary coming-soon" type="button" data-en="Registration Opens Soon" data-ar="سيفتح التسجيل قريبا">Registration Opens Soon</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="committee">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="eyebrow" data-en="System Leadership" data-ar="قيادة البرنامج">System Leadership</span>
+          <h2 class="section-title"><span data-en="Organizing" data-ar="اللجنة">Organizing</span> <span class="grad" data-en="Committee" data-ar="المنظمة">Committee</span></h2>
+          <p class="section-description" data-en="Distinguished leaders in robotics research overseeing the program." data-ar="فريق متميز يشرف على تنظيم البرنامج ومتابعة تفاصيله.">Distinguished leaders in robotics research overseeing the program.</p>
+        </div>
+
+        <div class="committee-grid" id="committeeGrid"></div>
+      </div>
+    </section>
+
+    <section class="section" id="partners">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="eyebrow" data-en="Connected Robotics Ecosystem" data-ar="منظومة روبوتات مترابطة">Connected Robotics Ecosystem</span>
+          <h2 class="section-title"><span data-en="Partners &" data-ar="الشركاء و">Partners &</span> <span class="grad" data-en="Sponsors" data-ar="الداعمون">Sponsors</span></h2>
+          <p class="section-description" data-en="Supported by leading academic institutions and industry leaders." data-ar="بدعم من مؤسسات أكاديمية وجهات رائدة في المجال.">Supported by leading academic institutions and industry leaders.</p>
+        </div>
+
+        <div class="partners-grid">
+          <div class="partner-card glass reveal"><div><strong>IEEE RAS</strong><span data-en="Partner" data-ar="شريك">Partner</span></div></div>
+          <div class="partner-card glass reveal"><div><strong data-en="IEEE RAS Tunisia Chapter" data-ar="فرع IEEE RAS تونس">IEEE RAS Tunisia Chapter</strong><span data-en="Host" data-ar="المضيف">Host</span></div></div>
+        </div>
+
+        <div class="sponsor-note glass reveal">
+          <span data-en="Interested in becoming a partner or sponsor? We welcome collaboration from organizations committed to advancing robotics research and education." data-ar="هل ترغب في أن تصبح شريكا أو داعما؟ نرحب بالتعاون مع المؤسسات الملتزمة بتطوير البحث والتعليم في مجال الروبوتات.">Interested in becoming a partner or sponsor? We welcome collaboration from organizations committed to advancing robotics research and education.</span>
+          <br><br>
+          <button class="btn btn-primary coming-soon" type="button" data-en="Registration Opens Soon" data-ar="سيفتح التسجيل قريبا">Registration Opens Soon</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="tunisia">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="eyebrow" data-en="Tunisia" data-ar="تونس">Tunisia</span>
+          <h2 class="section-title"><span data-en="Host Country" data-ar="تجربة البلد">Host Country</span> <span class="grad" data-en="Experience" data-ar="المضيف">Experience</span></h2>
+          <p class="section-description" data-en="A practical section for visitors, travel preparation, and event logistics." data-ar="قسم عملي للزوار، يشمل التحضير للسفر والمعلومات اللوجستية للفعالية.">A practical section for visitors, travel preparation, and event logistics.</p>
+        </div>
+
+        <div class="travel-grid">
+          <article class="travel-card glass reveal"><h3 data-en="Location" data-ar="الموقع">Location</h3><p data-en="The school takes place in Tunisia, with event information centered around Tunis and the IEEE RAS Tunisia community." data-ar="تقام المدرسة في تونس، مع معلومات فعالية مرتبطة بتونس العاصمة ومجتمع IEEE RAS تونس.">The school takes place in Tunisia, with event information centered around Tunis and the IEEE RAS Tunisia community.</p><ul class="check-list"><li data-en="Accessible location for local participants." data-ar="موقع مناسب للمشاركين المحليين.">Accessible location for local participants.</li><li data-en="International networking environment." data-ar="بيئة تواصل دولية.">International networking environment.</li><li data-en="Robotics community engagement." data-ar="تفاعل مع مجتمع الروبوتات.">Robotics community engagement.</li></ul></article>
+          <article class="travel-card glass reveal"><h3 data-en="Before Arrival" data-ar="قبل الوصول">Before Arrival</h3><p data-en="Participants should prepare travel documents, check visa conditions, and follow official announcements for the final venue." data-ar="ينبغي للمشاركين تجهيز وثائق السفر، والتحقق من شروط التأشيرة، ومتابعة الإعلانات الرسمية الخاصة بالمكان النهائي.">Participants should prepare travel documents, check visa conditions, and follow official announcements for the final venue.</p><ul class="check-list"><li data-en="Bring a laptop for practical sessions." data-ar="أحضر حاسوبا محمولا للجلسات التطبيقية.">Bring a laptop for practical sessions.</li><li data-en="Follow email updates after application." data-ar="تابع تحديثات البريد الإلكتروني بعد التقديم.">Follow email updates after application.</li><li data-en="Plan accommodation and transportation early." data-ar="خطط للإقامة والتنقل مبكرا.">Plan accommodation and transportation early.</li></ul></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="visa">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="eyebrow" data-en="Visa Requirements" data-ar="متطلبات التأشيرة">Visa Requirements</span>
+          <h2 class="section-title"><span data-en="Travel & Visa" data-ar="السفر والتأشيرة">Travel & Visa</span> <span class="grad" data-en="Information" data-ar="معلومات">Information</span></h2>
+          <p class="section-description" data-en="This section can be connected to a separate visa page or updated with official visa guidance." data-ar="يمكن ربط هذا القسم بصفحة منفصلة للتأشيرة أو تحديثه بإرشادات رسمية.">This section can be connected to a separate visa page or updated with official visa guidance.</p>
+        </div>
+
+        <div class="travel-grid">
+          <article class="travel-card glass reveal"><h3 data-en="International Participants" data-ar="المشاركون الدوليون">International Participants</h3><p data-en="Check entry requirements for Tunisia according to your passport and country of residence before booking travel." data-ar="تحقق من متطلبات الدخول إلى تونس حسب جواز سفرك وبلد إقامتك قبل حجز السفر.">Check entry requirements for Tunisia according to your passport and country of residence before booking travel.</p><a class="btn btn-ghost" href="#contact" data-en="Contact Support" data-ar="تواصل مع الدعم">Contact Support</a></article>
+          <article class="travel-card glass reveal"><h3 data-en="Documents" data-ar="الوثائق">Documents</h3><p data-en="Keep your passport, invitation/acceptance confirmation, accommodation details, and event registration information ready." data-ar="احتفظ بجواز السفر، وتأكيد الدعوة أو القبول، وتفاصيل الإقامة، ومعلومات التسجيل في الفعالية جاهزة.">Keep your passport, invitation/acceptance confirmation, accommodation details, and event registration information ready.</p><button class="btn btn-primary coming-soon" type="button" data-en="Visa Page Coming Soon" data-ar="صفحة التأشيرة قريبا">Visa Page Coming Soon</button></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="eyebrow" data-en="Neural Query System" data-ar="نظام الاستفسارات">Neural Query System</span>
+          <h2 class="section-title"><span data-en="Knowledge" data-ar="منصة">Knowledge</span> <span class="grad" data-en="Terminal" data-ar="المعرفة">Terminal</span></h2>
+          <p class="section-description" data-en="Query the system for information about the ICRA Satellite School." data-ar="استعلم عن معلومات تخص مدرسة ICRA الفضائية.">Query the system for information about the ICRA Satellite School.</p>
+        </div>
+
+        <div class="terminal glass reveal">
+          <div class="query-list" id="queryList"></div>
+          <div class="terminal-screen">
+            <div class="screen-top"><span></span><span></span><span></span></div>
+            <div class="terminal-question" id="terminalQuestion">QUERY_001</div>
+            <div class="terminal-answer" id="terminalAnswer"></div>
+            <div class="direct-query">
+              <input id="directInput" type="text" placeholder="Type a direct system query..." data-placeholder-en="Type a direct system query..." data-placeholder-ar="اكتب سؤالك هنا..." />
+              <button class="btn btn-primary" id="directButton" type="button" data-en="Initialize Contact" data-ar="إرسال الاستفسار">Initialize Contact</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="cta-card glass reveal">
+          <span class="eyebrow" data-en="Initialize Contact" data-ar="ابدأ التواصل">Initialize Contact</span>
+          <h2><span data-en="Ready to Transform Your" data-ar="هل أنت مستعد لتطوير">Ready to Transform Your</span> <span class="grad" data-en="Robotics Career?" data-ar="مسارك في الروبوتات؟">Robotics Career?</span></h2>
+          <p data-en="Join 100+ professionals for an intensive three-day program with world-leading roboticists. Early bird registration is now open with special discounts." data-ar="انضم إلى أكثر من 100 مشارك في برنامج مكثف لمدة ثلاثة أيام مع خبراء روبوتات عالميين.">Join 100+ professionals for an intensive three-day program with world-leading roboticists. Early bird registration is now open with special discounts.</p>
+          <div class="cta-metrics"><span data-en="10+ Expert Speakers" data-ar="أكثر من 10 متحدثين خبراء">10+ Expert Speakers</span><span data-en="Hands-on Labs" data-ar="مخابر تطبيقية">Hands-on Labs</span><span data-en="Global Network" data-ar="شبكة عالمية">Global Network</span></div>
+          <button class="btn btn-primary coming-soon" type="button" data-en="Registration Opens Soon" data-ar="سيفتح التسجيل قريبا">Registration Opens Soon</button>
+          <a href="#program" class="btn btn-ghost" data-en="View Program" data-ar="عرض البرنامج">View Program</a>
+          <p style="margin-top:18px; font-size:14px; color:var(--orange);" data-en="Limited seats available." data-ar="المقاعد محدودة.">Limited seats available.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="#home" class="brand" style="margin-bottom:14px; display:inline-flex;">
+            <span class="brand-mark">R</span>
+            <span><span data-en="ICRA Satellite School" data-ar="مدرسة ICRA الفضائية">ICRA Satellite School</span><span class="brand-small" data-en="Advancing robotics education" data-ar="النهوض بتعليم الروبوتات">Advancing robotics education</span></span>
+          </a>
+          <p data-en="Advancing robotics education and research worldwide." data-ar="النهوض بتعليم الروبوتات والبحث العلمي عالميا.">Advancing robotics education and research worldwide.</p>
+          <div class="socials"><a href="#">IG</a><a href="#">IN</a><a href="#">FB</a></div>
+        </div>
+
+        <div><h3 data-en="Quick Links" data-ar="روابط سريعة">Quick Links</h3><div class="footer-links"><a href="#home" data-en="Home" data-ar="الرئيسية">Home</a><a href="#program" data-en="Program" data-ar="البرنامج">Program</a><a href="#grant" data-en="Travel Grant" data-ar="منحة السفر">Travel Grant</a><a href="#speakers" data-en="Speakers" data-ar="المتحدثون">Speakers</a><a href="#committee" data-en="Committee" data-ar="اللجنة">Committee</a></div></div>
+        <div><h3 data-en="Information" data-ar="معلومات">Information</h3><div class="footer-links"><a href="#visa" data-en="Visa Requirements" data-ar="متطلبات التأشيرة">Visa Requirements</a><a href="#faq" data-en="FAQ" data-ar="الأسئلة الشائعة">FAQ</a><a href="#contact" data-en="Contact" data-ar="تواصل">Contact</a><a href="#partners" data-en="Partners" data-ar="الشركاء">Partners</a><a href="#about" data-en="About" data-ar="حول">About</a></div></div>
+        <div><h3 data-en="Contact" data-ar="التواصل">Contact</h3><div class="footer-links"><span data-en="Email: icra-tep@ieee.tn" data-ar="البريد الإلكتروني: icra-tep@ieee.tn">Email: icra-tep@ieee.tn</span><span data-en="Phone: +216 90 552 146" data-ar="الهاتف: +216 90 552 146">Phone: +216 90 552 146</span><span data-en="Location: Tunis, Tunisia" data-ar="الموقع: تونس، تونس">Location: Tunis, Tunisia</span></div></div>
+      </div>
+
+      <div class="footer-bottom">
+        <span data-en="Copyright 2026 IEEE - All rights reserved." data-ar="حقوق النشر 2026 IEEE - جميع الحقوق محفوظة.">Copyright 2026 IEEE - All rights reserved.</span>
+        <span data-en="Home | Travel Grant | Visa Requirements | Contact & Support | Accessibility" data-ar="الرئيسية | منحة السفر | متطلبات التأشيرة | التواصل والدعم | إمكانية الوصول">Home | Travel Grant | Visa Requirements | Contact & Support | Accessibility</span>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-top" id="backTop" type="button" aria-label="Back to top">↑</button>
+
+  <div class="modal" id="modal">
+    <div class="modal-card glass">
+      <h3 data-en="Coming Soon" data-ar="قريبا">Coming Soon</h3>
+      <p data-en="Registration and detailed program updates will be announced soon. Keep checking the official communication channels." data-ar="سيتم الإعلان قريبا عن التسجيل وتحديثات البرنامج التفصيلية. تابع القنوات الرسمية.">Registration and detailed program updates will be announced soon. Keep checking the official communication channels.</p>
+      <button class="btn btn-primary" id="closeModal" type="button" data-en="Close" data-ar="إغلاق">Close</button>
+    </div>
+  </div>
+  <script src="theme.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
